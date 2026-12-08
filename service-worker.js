@@ -1,6 +1,6 @@
-// Personal Ledger Hub v0.10.1 — network-first app shell, same-origin only.
+// Personal Ledger Hub v0.10.2 — network-first app shell, same-origin only.
 // GitHub sync requests (api.github.com) are never intercepted or cached.
-const CACHE='personal-ledger-hub-v0-10-1';
+const CACHE='personal-ledger-hub-v0-10-2';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
